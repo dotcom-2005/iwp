@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Registration Form</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+    }
+    .container {
+        width: 400px;
+        background: white;
+        padding: 20px;
+        margin: 50px auto;
+        border-radius: 10px;
+        box-shadow: 0 0 10px #ccc;
+    }
+    label {
+        font-weight: bold;
+        display: block;
+        margin-top: 10px;
+    }
+    input, select {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+    }
+    .error {
+        color: red;
+        font-size: 14px;
+    }
+    button {
+        background: #28a745;
+        color: white;
+        padding: 10px;
+        border: none;
+        margin-top: 15px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+    button:hover {
+        background: #218838;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>User Registration</h2>
+    <form id="registrationForm">
+        <label>Full Name:</label>
+        <input type="text" id="fullName">
+        <div class="error" id="nameError"></div>
+
+        <label>Age:</label>
+        <input type="number" id="age">
+        <div class="error" id="ageError"></div>
+
+        <label>Email:</label>
+        <input type="email" id="email">
+        <div class="error" id="emailError"></div>
+
+        <label>Password:</label>
+        <input type="password" id="password">
+        <div class="error" id="passwordError"></div>
+
+        <label>Confirm Password:</label>
+        <input type="password" id="confirmPassword">
+        <div class="error" id="confirmPasswordError"></div>
+
+        <label>Phone Number:</label>
+        <input type="text" id="phone">
+        <div class="error" id="phoneError"></div>
+
+        <label>Date of Birth:</label>
+        <input type="date" id="dob">
+        <div class="error" id="dobError"></div>
+
+        <label>Country:</label>
+        <select id="country">
+            <option value="">Select Country</option>
+            <option value="India">India</option>
+            <option value="USA">USA</option>
+            <option value="UK">UK</option>
+        </select>
+        <div class="error" id="countryError"></div>
+
+        <label>
+            <input type="checkbox" id="terms"> Accept Terms & Conditions
+        </label>
+        <div class="error" id="termsError"></div>
+
+        <button type="submit">Register</button>
+    </form>
+</div>
+
+<script>
+document.getElementById("registrationForm").addEventListener("submit", function(e) {
+    e.preventDefault(); // Prevent form from submitting
+
+    let isValid = true;
+
+    // Clear previous errors
+    document.querySelectorAll(".error").forEach(el => el.textContent = "");
+
+    // Full Name
+    const fullName = document.getElementById("fullName").value.trim();
+    if (fullName === "") {
+        document.getElementById("nameError").textContent = "Full name is required";
+        isValid = false;
+    }
+
+    // Age
+    const age = parseInt(document.getElementById("age").value);
+    if (isNaN(age) || age < 18 || age > 100) {
+        document.getElementById("ageError").textContent = "Age must be between 18 and 100";
+        isValid = false;
+    }
+
+    // Email
+    const email = document.getElementById("email").value.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+        document.getElementById("emailError").textContent = "Invalid email format";
+        isValid = false;
+    }
+
+    // Password
+    const password = document.getElementById("password").value;
+    const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
+    if (!passwordPattern.test(password)) {
+        document.getElementById("passwordError").textContent = 
+            "Password must be at least 8 chars, include uppercase, lowercase, number, and special char";
+        isValid = false;
+    }
+
+    // Confirm Password
+    const confirmPassword = document.getElementById("confirmPassword").value;
+    if (confirmPassword !== password) {
+        document.getElementById("confirmPasswordError").textContent = "Passwords do not match";
+        isValid = false;
+    }
+
+    // Phone Number
+    const phone = document.getElementById("phone").value.trim();
+    if (!/^\d{10}$/.test(phone)) {
+        document.getElementById("phoneError").textContent = "Phone must be 10 digits";
+        isValid = false;
+    }
+
+    // Date of Birth (18+ years check)
+    const dob = document.getElementById("dob").value;
+    if (dob) {
+        const today = new Date();
+        const birthDate = new Date(dob);
+        let ageFromDob = today.getFullYear() - birthDate.getFullYear();
+        const monthDiff = today.getMonth() - birthDate.getMonth();
+        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+            ageFromDob--;
+        }
+        if (ageFromDob < 18) {
+            document.getElementById("dobError").textContent = "You must be at least 18 years old";
+            isValid = false;
+        }
+    } else {
+        document.getElementById("dobError").textContent = "Date of Birth is required";
+        isValid = false;
+    }
+
+    // Country
+    const country = document.getElementById("country").value;
+    if (country === "") {
+        document.getElementById("countryError").textContent = "Please select your country";
+        isValid = false;
+    }
+
+    // Terms & Conditions
+    const terms = document.getElementById("terms").checked;
+    if (!terms) {
+        document.getElementById("termsError").textContent = "You must accept the terms";
+        isValid = false;
+    }
+
+    // If form is valid
+    if (isValid) {
+        alert("Registration Successful!");
+    }
+});
+</script>
+
+</body>
+</html>

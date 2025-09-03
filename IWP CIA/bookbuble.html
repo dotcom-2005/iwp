@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Manager</title>
+</head>
+<body>
+  <h2>Book Manager</h2>
+  <input type="text" id="bookInput" placeholder="Enter book name">
+  <button onclick="addBook()">Add</button>
+  <button onclick="deleteBook()">Delete</button>
+  <button onclick="sortBooks()">Sort</button>
+
+  <ul id="bookList"></ul>
+
+  <script>
+    let books = [];
+
+    function displayBooks() {
+      document.getElementById("bookList").innerHTML =
+        books.map(b => `<li>${b}</li>`).join("");
+    }
+
+    function addBook() {
+      const book = document.getElementById("bookInput").value;
+      if (book) {
+        books.push(book);
+        displayBooks();
+        document.getElementById("bookInput").value = "";
+      }
+    }
+
+    function deleteBook() {
+      const book = document.getElementById("bookInput").value.toLowerCase();
+      books = books.filter(b => b.toLowerCase() !== book);
+      displayBooks();
+      document.getElementById("bookInput").value = "";
+    }
+
+    function sortBooks() {
+      // Bubble sort
+      for (let i = 0; i < books.length - 1; i++) {
+        for (let j = 0; j < books.length - i - 1; j++) {
+          if (books[j].toLowerCase() > books[j + 1].toLowerCase()) {
+            // swap
+            let temp = books[j];
+            books[j] = books[j + 1];
+            books[j + 1] = temp;
+          }
+        }
+      }
+      displayBooks();
+    }
+  </script>
+</body>
+</html>

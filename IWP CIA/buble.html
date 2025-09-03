@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bubble Sort</title>
+<script>
+function calc(arr){
+let n=arr.length;
+
+for(let i=0;i<n-1;i++){
+for(let j=0;j<n-i-1;j++){
+if(arr[j]>arr[j+1]){
+let temp=arr[j];
+arr[j]=arr[j+1];
+arr[j+1]=temp;
+}
+}
+}
+return arr;
+}
+
+function psort(){
+let input=document.getElementById("dis").value;
+let num=input.split(",").map(Number);
+
+let sorted=calc(num);
+
+document.getElementById("k").innerHTML="Sorted array is:"+sorted.join(", ");
+}
+</script>
+</head>
+
+<body>
+<h1><b>Bubble Sort<b></h1>
+<p>Insert a set of number</p>
+<input type="text" id="dis">
+<input type="button" value="submit" onclick="psort()">
+<p id="k"></p>
+</body>
+</html>
+	

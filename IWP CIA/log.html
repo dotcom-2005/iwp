@@ -1,0 +1,128 @@
+Arun Johny
+	
+1:03 PM (0 minutes ago)
+	
+to me
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mentor Connect</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background-color: #0f1a24;
+        color: white;
+        overflow-x: hidden;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.75rem 2.5rem;
+        border-bottom: 1px solid #20364b;
+      }
+
+      .logo-container {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .logo {
+        width: 1rem;
+        height: 1rem;
+        fill: white;
+      }
+
+      .title {
+        font-size: 1.125rem;
+        font-weight: bold;
+        letter-spacing: -0.015em;
+      }
+
+      .main-container {
+        display: flex;
+        justify-content: center;
+        padding: 2rem 10rem;
+        min-height: calc(100vh - 60px);
+      }
+
+      .login-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: 512px;
+        padding: 2rem;
+        background-color: #0f1a24;
+      }
+
+      .login-title {
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin-bottom: 1.5rem;
+      }
+
+      .login-form {
+        width: 100%;
+        max-width: 320px;
+      }
+
+      .login-input {
+        width: 100%;
+        padding: 0.5rem 1rem;
+        margin-bottom: 0.75rem;
+        border: 1px solid #2e4e6b;
+        background-color: #172736;
+        color: white;
+        border-radius: 0.25rem;
+      }
+
+      .login-button {
+        width: 100%;
+        padding: 0.5rem;
+        background-color: #359dff;
+        color: #0f1a24;
+        font-weight: bold;
+        border: none;
+        border-radius: 0.25rem;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo-container">
+        <svg class="logo" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 4H17.3334V17.3334H30.6666V30.6666H44V44H4V4Z" />
+        </svg>
+        <h2 class="title">MentorConnect</h2>
+      </div>
+    </header>
+
+    <div class="main-container">
+      <div class="login-container">
+        <h2 class="login-title">Welcome back</h2>
+        <form onsubmit="return handleLogin(event)" class="login-form">
+          <input id="username" type="text" placeholder="Username" class="login-input" />
+          <input id="password" type="password" placeholder="Password" class="login-input" />
+          <button type="submit" class="login-button">Log In</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      function handleLogin(event) {
+        event.preventDefault();
+        window.location.href = 'dashboard.html';
+        return false;
+      }
+    </script>
+  </body>
+</html>
+

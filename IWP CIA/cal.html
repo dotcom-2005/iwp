@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Calculator</title>
+  <script type="text/javascript">
+    function insert(num) {
+      document.getElementById("display").value += num;
+    }
+
+    function calculate() {
+     
+        document.getElementById("display").value = eval(document.getElementById("display").value);
+     
+    }
+
+    function clearDisplay() {
+      document.getElementById("display").value = "";
+    }
+  </script>
+</head>
+<body>
+
+<h2>Simple Calculator</h2>
+
+<input type="text" id="display" readonly><br><br>
+
+<!-- Number buttons -->
+<input type="button" value="1" onclick="insert('1')">
+<input type="button" value="2" onclick="insert('2')">
+<input type="button" value="3" onclick="insert('3')"><br>
+
+<input type="button" value="4" onclick="insert('4')">
+<input type="button" value="5" onclick="insert('5')">
+<input type="button" value="6" onclick="insert('6')"><br>
+
+<input type="button" value="7" onclick="insert('7')">
+<input type="button" value="8" onclick="insert('8')">
+<input type="button" value="9" onclick="insert('9')"><br>
+
+<input type="button" value="0" onclick="insert('0')">
+<input type="button" value="C" onclick="clearDisplay()">
+<input type="button" value="=" onclick="calculate()"><br>
+
+<!-- Operator buttons -->
+<input type="button" value="+" onclick="insert('+')">
+<input type="button" value="-" onclick="insert('-')">
+<input type="button" value="*" onclick="insert('*')">
+<input type="button" value="/" onclick="insert('/')">
+
+</body>
+</html>
